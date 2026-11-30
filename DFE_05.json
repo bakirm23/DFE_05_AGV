@@ -1,0 +1,3767 @@
+{
+  "context":  {
+     "UnitOfMeasureScale":  0.001,
+    "Zup":  false,
+     "RepoPath":  ""
+  },
+  "scene":  [
+    "building",
+    "B1",
+    "B1_Sensor",
+    "B1_Receiver",
+    "part_01",
+    "part_02",
+    "part_03",
+    "part_04",
+    "part_05",
+    "part_06",
+    "part_07",
+    "part_08",
+    "part_09",
+    "part_10",
+    "PP",
+    "PP.FloatingX",
+    "PP.FloatingZ",
+    "PP.FloatingY",
+    "PP.Gripper",
+    "PP.Finger1",
+    "PP.Finger2",
+    "PP2",
+    "PP2.FloatingX",
+    "PP2.FloatingZ",
+    "PP2.FloatingY",
+    "PP2.Gripper",
+    "PP2.Finger1",
+    "PP2.Finger2",
+    "AGV",
+    "AGV.Clamp",
+    "AGV.ClampFinger1",
+    "AGV.ClampFinger2",
+    "AGV.Light",
+    "Tray",
+    "Grid",
+    "Box"
+  ],
+   "assets":  [
+    {
+      "id":  "building",
+      "type": "https://standards.buildingsmart.org/IFC/DEV/IFC4/ADD1/OWL#IfcBuilding"
+    },
+    {
+      "id":  "B1",
+      "type": "https://w3id.org/ontoeng/factory#Conveyor",
+      "representations": [
+        {
+          "file": "ConveyorNew.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 0, 0],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.3,
+         "friction":  0.0,
+         "MotionType":  "ANIMATED"
+      },
+      "statechart": {
+             "id":  "B1_SC",
+             "initial":  "idle",
+             "states":  {
+                   "idle":  {
+                         "on":  {
+                               "B1adv":  "advance"             
+            },
+                         "entry":  [
+                               {
+                "action":  "surfaceVelocity",
+                 "target":  "B1",
+                 "velocity":  [0, 0, 0]
+              }             
+            ]         
+          },
+                   "advance":  {
+                         "on":  {
+                               "partAtSensor":  "idle",
+                               "B1stop":  "idle"             
+            },
+                         "entry":  [
+                               {
+                "action":  "surfaceVelocity",
+                 "target":  "B1",
+                 "velocity":  [0, 0, -80]
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "B1stop",
+                 "delay":  3500
+              }             
+            ]         
+          }     
+        } 
+      }
+    },
+    {
+      "id":  "B1_Sensor",
+      "type": "https://w3id.org/ontoeng/factory#SensorBarrier",
+      "representations": [
+        {
+          "file": "Sensor.glb",
+          "unit": 1
+        }
+      ],
+      "position": [-99, 235.5, -926.2],
+      "rotation": [-1.5707963267949, 1.5707963267949, 0],
+      "placementRelTo": "building",
+      "statechart": {
+             "id":  "B1_Sensor_SC",
+             "initial":  "Idle",
+             "states":  {
+                   "Idle":  {
+                         "meta":  {
+              "type":  "https://w3id.org/ontoeng/factory#SensorIdle"
+            },
+                         "on":  {
+                               "OBJECT_DETECTED":  "Detecting"             
+            }         
+          },
+                   "Detecting":  {
+                         "meta":  {
+              "type":  "https://w3id.org/ontoeng/factory#SensorDetecting"
+            },
+                         "on":  {
+                               "OBJECT_REMOVED":  "Idle"             
+            },
+                         "entry":  [
+                               {
+                "action":  "sendEvent",
+                 "event":  "partAtSensor",
+                 "to":  "B1_SC"
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "OBJECT_REMOVED",
+                 "delay":  200
+              }             
+            ]         
+          }     
+        } 
+      }
+    },
+    {
+      "id":  "B1_Receiver",
+      "type": "https://w3id.org/ontoeng/factory#SensorBarrierReceiver",
+      "representations": [
+        {
+          "file": "Sensor2.glb",
+          "unit": 1
+        }
+      ],
+      "position": [1.45, -202.6, -2.4],
+      "rotation": [3.14159, 0, 0],
+      "placementRelTo": "B1_Sensor",
+      "parentObject": "B1_Sensor"
+    },
+    {
+      "id":  "part_01",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 230, -900],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass":  1,
+         "restitution":  0.1,
+         "friction":  0.95
+      }
+    },
+    {
+      "id":  "part_02",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 230, -700],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass":  1,
+         "restitution":  0.1,
+         "friction":  0.95
+      }
+    },
+    {
+      "id":  "part_03",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 230, -500],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass":  1,
+         "restitution":  0.1,
+         "friction":  0.95
+      }
+    },
+    {
+      "id":  "part_04",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 230, -300],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass":  1,
+         "restitution":  0.1,
+         "friction":  0.96
+      }
+    },
+    {
+      "id":  "part_05",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 230, -100],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass":  1,
+         "restitution":  0.1,
+         "friction":  0.97
+      }
+    },
+    {
+      "id":  "part_06",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 230, 100],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass":  1,
+         "restitution":  0.1,
+         "friction":  0.98
+      }
+    },
+    {
+      "id":  "part_07",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 230, 300],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass":  1,
+         "restitution":  0.1,
+         "friction":  0.99
+      }
+    },
+    {
+      "id":  "part_08",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 230, 500],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass":  1,
+         "restitution":  0.1,
+         "friction":  0.100
+      }
+    },
+    {
+      "id":  "part_09",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 230, 700],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass":  1,
+         "restitution":  0.1,
+         "friction":  0.101
+      }
+    },
+    {
+      "id":  "part_10",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Part.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 230, 900],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass":  1,
+         "restitution":  0.1,
+         "friction":  0.95
+      }
+    },
+    {
+      "id":  "PP",
+      "type": "https://w3id.org/ontoeng/factory#Robot",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot_Rail.glb",
+          "unit": 1
+        }
+      ],
+      "position": [55, 0, -908],
+      "rotation": [0, 3.14159, 0],
+      "placementRelTo": "building",
+      "statechart": {
+             "id":  "PP_SC",
+             "initial":  "rest",
+             "states":  {
+                   "rest":  {
+                         "on":  {
+                               "start":  "pick1"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 105],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -130.9],
+                 "duration":  1000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  1000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500
+              }             
+            ]         
+          },
+                   "pick1":  {
+                         "on":  {
+                               "PPdone":  "lift1"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 105],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -130.9],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -175, -171],
+                 "duration":  800,
+                 "delay":  1300
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  2800
+              }             
+            ]         
+          },
+                   "lift1":  {
+                         "on":  {
+                               "PPdone":  "place1"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "B1adv",
+                 "delay":  900,
+                 "to":  "B1_SC"
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "place1":  {
+                         "on":  {
+                               "PPdone":  "raise1"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 346],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -108.9],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -207, -171],
+                 "duration":  800,
+                 "delay":  1600
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3100
+              }             
+            ]         
+          },
+                   "raise1":  {
+                         "on":  {
+                               "PPdone":  "pick2"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "pick2":  {
+                         "on":  {
+                               "PPdone":  "lift2"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 105],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -130.9],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -175, -171],
+                 "duration":  800,
+                 "delay":  1300
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  2800
+              }             
+            ]         
+          },
+                   "lift2":  {
+                         "on":  {
+                               "PPdone":  "place2"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "B1adv",
+                 "delay":  900,
+                 "to":  "B1_SC"
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "place2":  {
+                         "on":  {
+                               "PPdone":  "raise2"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 346],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -32.9],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -207, -171],
+                 "duration":  800,
+                 "delay":  1600
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3100
+              }             
+            ]         
+          },
+                   "raise2":  {
+                         "on":  {
+                               "PPdone":  "pick3"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "pick3":  {
+                         "on":  {
+                               "PPdone":  "lift3"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 105],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -130.9],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -175, -171],
+                 "duration":  800,
+                 "delay":  1300
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  2800
+              }             
+            ]         
+          },
+                   "lift3":  {
+                         "on":  {
+                               "PPdone":  "place3"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "B1adv",
+                 "delay":  900,
+                 "to":  "B1_SC"
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "place3":  {
+                         "on":  {
+                               "PPdone":  "raise3"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 418],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -108.9],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -207, -171],
+                 "duration":  800,
+                 "delay":  1600
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3100
+              }             
+            ]         
+          },
+                   "raise3":  {
+                         "on":  {
+                               "PPdone":  "pick4"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "pick4":  {
+                         "on":  {
+                               "PPdone":  "lift4"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 105],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -130.9],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -175, -171],
+                 "duration":  800,
+                 "delay":  1300
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  2800
+              }             
+            ]         
+          },
+                   "lift4":  {
+                         "on":  {
+                               "PPdone":  "place4"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "B1adv",
+                 "delay":  900,
+                 "to":  "B1_SC"
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "place4":  {
+                         "on":  {
+                               "PPdone":  "raise4"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 418],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -32.9],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -207, -171],
+                 "duration":  800,
+                 "delay":  1600
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3100
+              }             
+            ]         
+          },
+                   "raise4":  {
+                         "on":  {
+                               "PPdone":  "pick5"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "pick5":  {
+                         "on":  {
+                               "PPdone":  "lift5"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 105],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -130.9],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -175, -171],
+                 "duration":  800,
+                 "delay":  1300
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  2800
+              }             
+            ]         
+          },
+                   "lift5":  {
+                         "on":  {
+                               "PPdone":  "place5"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "B1adv",
+                 "delay":  900,
+                 "to":  "B1_SC"
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "place5":  {
+                         "on":  {
+                               "PPdone":  "raise5"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 490],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -108.9],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -207, -171],
+                 "duration":  800,
+                 "delay":  1600
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3100
+              }             
+            ]         
+          },
+                   "raise5":  {
+                         "on":  {
+                               "PPdone":  "pick6"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "pick6":  {
+                         "on":  {
+                               "PPdone":  "lift6"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 105],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -130.9],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -175, -171],
+                 "duration":  800,
+                 "delay":  1300
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  2800
+              }             
+            ]         
+          },
+                   "lift6":  {
+                         "on":  {
+                               "PPdone":  "place6"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "B1adv",
+                 "delay":  900,
+                 "to":  "B1_SC"
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "place6":  {
+                         "on":  {
+                               "PPdone":  "raise6"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 490],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -32.9],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -207, -171],
+                 "duration":  800,
+                 "delay":  1600
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3100
+              }             
+            ]         
+          },
+                   "raise6":  {
+                         "on":  {
+                               "PPdone":  "pick7"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "pick7":  {
+                         "on":  {
+                               "PPdone":  "lift7"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 105],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -130.9],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -175, -171],
+                 "duration":  800,
+                 "delay":  1300
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  2800
+              }             
+            ]         
+          },
+                   "lift7":  {
+                         "on":  {
+                               "PPdone":  "place7"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "B1adv",
+                 "delay":  900,
+                 "to":  "B1_SC"
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "place7":  {
+                         "on":  {
+                               "PPdone":  "raise7"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 562],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -108.9],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -207, -171],
+                 "duration":  800,
+                 "delay":  1600
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3100
+              }             
+            ]         
+          },
+                   "raise7":  {
+                         "on":  {
+                               "PPdone":  "pick8"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "pick8":  {
+                         "on":  {
+                               "PPdone":  "lift8"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 105],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -130.9],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -175, -171],
+                 "duration":  800,
+                 "delay":  1300
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  2800
+              }             
+            ]         
+          },
+                   "lift8":  {
+                         "on":  {
+                               "PPdone":  "place8"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "B1adv",
+                 "delay":  900,
+                 "to":  "B1_SC"
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "place8":  {
+                         "on":  {
+                               "PPdone":  "raise8"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 562],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -32.9],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -207, -171],
+                 "duration":  800,
+                 "delay":  1600
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3100
+              }             
+            ]         
+          },
+                   "raise8":  {
+                         "on":  {
+                               "PPdone":  "pick9"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "pick9":  {
+                         "on":  {
+                               "PPdone":  "lift9"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 105],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -130.9],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -175, -171],
+                 "duration":  800,
+                 "delay":  1300
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  2800
+              }             
+            ]         
+          },
+                   "lift9":  {
+                         "on":  {
+                               "PPdone":  "place9"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "B1adv",
+                 "delay":  900,
+                 "to":  "B1_SC"
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "place9":  {
+                         "on":  {
+                               "PPdone":  "raise9"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 634],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -108.9],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -207, -171],
+                 "duration":  800,
+                 "delay":  1600
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3100
+              }             
+            ]         
+          },
+                   "raise9":  {
+                         "on":  {
+                               "PPdone":  "pick10"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "pick10":  {
+                         "on":  {
+                               "PPdone":  "lift10"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 105],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -130.9],
+                 "duration":  1200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -175, -171],
+                 "duration":  800,
+                 "delay":  1300
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  2800
+              }             
+            ]         
+          },
+                   "lift10":  {
+                         "on":  {
+                               "PPdone":  "place10"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "B1adv",
+                 "delay":  900,
+                 "to":  "B1_SC"
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "place10":  {
+                         "on":  {
+                               "PPdone":  "raise10"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 634],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -32.9],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -207, -171],
+                 "duration":  800,
+                 "delay":  1600
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  2500
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3100
+              }             
+            ]         
+          },
+                   "raise10":  {
+                         "on":  {
+                               "PPdone":  "done"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingY",
+                 "position":  [-6, -40, -171],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  900
+              }             
+            ]         
+          },
+                   "done":  {
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingX",
+                 "position":  [-243.7, 369, 105],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP.FloatingZ",
+                 "position":  [-120, 80, -130.9],
+                 "duration":  1500
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "trayFull",
+                 "delay":  1600,
+                 "to":  "AGV_SC"
+              }             
+            ]         
+          }     
+        } 
+      }
+    },
+    {
+      "id":  "PP.FloatingX",
+      "type": "https://w3id.org/ontoeng/factory#RobotArm",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot_Rail.glb#PP_Floating_X",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP",
+      "parentObject": "PP"
+    },
+    {
+      "id":  "PP.FloatingZ",
+      "type": "https://w3id.org/ontoeng/factory#RobotArm",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot_Rail.glb#PP_Floating_Z",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP.FloatingX",
+      "parentObject": "PP.FloatingX"
+    },
+    {
+      "id":  "PP.FloatingY",
+      "type": "https://w3id.org/ontoeng/factory#RobotArm",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot_Rail.glb#PP_Floating_Y",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP.FloatingZ",
+      "parentObject": "PP.FloatingZ"
+    },
+    {
+      "id":  "PP.Gripper",
+      "type": "https://w3id.org/ontoeng/factory#JawGripper",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot_Rail.glb#PP_Gripper",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP.FloatingY",
+      "parentObject": "PP.FloatingY"
+    },
+    {
+      "id":  "PP.Finger1",
+      "type": "https://w3id.org/ontoeng/factory#JawFinger",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot_Rail.glb#PP_Finger1",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP.Gripper",
+      "parentObject": "PP.Gripper",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.0,
+         "friction":  0.0,
+         "MotionType":  "ANIMATED",
+         "isTrigger":  true
+      }
+    },
+    {
+      "id":  "PP.Finger2",
+      "type": "https://w3id.org/ontoeng/factory#JawFinger",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot_Rail.glb#PP_Finger2",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP.Gripper",
+      "parentObject": "PP.Gripper",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.0,
+         "friction":  0.0,
+         "MotionType":  "ANIMATED",
+         "isTrigger":  true
+      }
+    },
+    {
+      "id":  "PP2",
+      "type": "https://w3id.org/ontoeng/factory#Robot",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot_LongZRail.glb",
+          "unit": 1
+        }
+      ],
+      "position": [-2200, 0, 2350],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "statechart": {
+             "id":  "PP2_SC",
+             "initial":  "rest",
+             "states":  {
+                   "rest":  {
+                         "on":  {
+                               "agvAtBox":  "pick1"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 763],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -75.9],
+                 "duration":  1000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  1000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500
+              }             
+            ]         
+          },
+                   "pick1":  {
+                         "on":  {
+                               "PPdone":  "lift1"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 105],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -113.9],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -7, -171],
+                 "duration":  600,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3400
+              }             
+            ]         
+          },
+                   "lift1":  {
+                         "on":  {
+                               "PPdone":  "place1"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  600
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  700
+              }             
+            ]         
+          },
+                   "place1":  {
+                         "on":  {
+                               "PPdone":  "raise1"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 563],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -7.2],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -190.5, -171],
+                 "duration":  1000,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3800
+              }             
+            ]         
+          },
+                   "raise1":  {
+                         "on":  {
+                               "PPdone":  "pick2"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  1000
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  1100
+              }             
+            ]         
+          },
+                   "pick2":  {
+                         "on":  {
+                               "PPdone":  "lift2"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 105],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -37.9],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -7, -171],
+                 "duration":  600,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3400
+              }             
+            ]         
+          },
+                   "lift2":  {
+                         "on":  {
+                               "PPdone":  "place2"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  600
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  700
+              }             
+            ]         
+          },
+                   "place2":  {
+                         "on":  {
+                               "PPdone":  "raise2"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 563],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -144.7],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -190.5, -171],
+                 "duration":  1000,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3800
+              }             
+            ]         
+          },
+                   "raise2":  {
+                         "on":  {
+                               "PPdone":  "pick3"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  1000
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  1100
+              }             
+            ]         
+          },
+                   "pick3":  {
+                         "on":  {
+                               "PPdone":  "lift3"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 177],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -113.9],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -7, -171],
+                 "duration":  600,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3400
+              }             
+            ]         
+          },
+                   "lift3":  {
+                         "on":  {
+                               "PPdone":  "place3"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  600
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  700
+              }             
+            ]         
+          },
+                   "place3":  {
+                         "on":  {
+                               "PPdone":  "raise3"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 663],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -7.2],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -190.5, -171],
+                 "duration":  1000,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3800
+              }             
+            ]         
+          },
+                   "raise3":  {
+                         "on":  {
+                               "PPdone":  "pick4"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  1000
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  1100
+              }             
+            ]         
+          },
+                   "pick4":  {
+                         "on":  {
+                               "PPdone":  "lift4"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 177],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -37.9],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -7, -171],
+                 "duration":  600,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3400
+              }             
+            ]         
+          },
+                   "lift4":  {
+                         "on":  {
+                               "PPdone":  "place4"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  600
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  700
+              }             
+            ]         
+          },
+                   "place4":  {
+                         "on":  {
+                               "PPdone":  "raise4"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 663],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -144.7],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -190.5, -171],
+                 "duration":  1000,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3800
+              }             
+            ]         
+          },
+                   "raise4":  {
+                         "on":  {
+                               "PPdone":  "pick5"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  1000
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  1100
+              }             
+            ]         
+          },
+                   "pick5":  {
+                         "on":  {
+                               "PPdone":  "lift5"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 249],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -113.9],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -7, -171],
+                 "duration":  600,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3400
+              }             
+            ]         
+          },
+                   "lift5":  {
+                         "on":  {
+                               "PPdone":  "place5"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  600
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  700
+              }             
+            ]         
+          },
+                   "place5":  {
+                         "on":  {
+                               "PPdone":  "raise5"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 763],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -7.2],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -190.5, -171],
+                 "duration":  1000,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3800
+              }             
+            ]         
+          },
+                   "raise5":  {
+                         "on":  {
+                               "PPdone":  "pick6"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  1000
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  1100
+              }             
+            ]         
+          },
+                   "pick6":  {
+                         "on":  {
+                               "PPdone":  "lift6"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 249],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -37.9],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -7, -171],
+                 "duration":  600,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3400
+              }             
+            ]         
+          },
+                   "lift6":  {
+                         "on":  {
+                               "PPdone":  "place6"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  600
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  700
+              }             
+            ]         
+          },
+                   "place6":  {
+                         "on":  {
+                               "PPdone":  "raise6"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 763],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -144.7],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -190.5, -171],
+                 "duration":  1000,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3800
+              }             
+            ]         
+          },
+                   "raise6":  {
+                         "on":  {
+                               "PPdone":  "pick7"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  1000
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  1100
+              }             
+            ]         
+          },
+                   "pick7":  {
+                         "on":  {
+                               "PPdone":  "lift7"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 321],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -113.9],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -7, -171],
+                 "duration":  600,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3400
+              }             
+            ]         
+          },
+                   "lift7":  {
+                         "on":  {
+                               "PPdone":  "place7"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  600
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  700
+              }             
+            ]         
+          },
+                   "place7":  {
+                         "on":  {
+                               "PPdone":  "raise7"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 863],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -7.2],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -190.5, -171],
+                 "duration":  1000,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3800
+              }             
+            ]         
+          },
+                   "raise7":  {
+                         "on":  {
+                               "PPdone":  "pick8"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  1000
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  1100
+              }             
+            ]         
+          },
+                   "pick8":  {
+                         "on":  {
+                               "PPdone":  "lift8"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 321],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -37.9],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -7, -171],
+                 "duration":  600,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3400
+              }             
+            ]         
+          },
+                   "lift8":  {
+                         "on":  {
+                               "PPdone":  "place8"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  600
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  700
+              }             
+            ]         
+          },
+                   "place8":  {
+                         "on":  {
+                               "PPdone":  "raise8"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 863],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -144.7],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -190.5, -171],
+                 "duration":  1000,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3800
+              }             
+            ]         
+          },
+                   "raise8":  {
+                         "on":  {
+                               "PPdone":  "pick9"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  1000
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  1100
+              }             
+            ]         
+          },
+                   "pick9":  {
+                         "on":  {
+                               "PPdone":  "lift9"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 393],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -113.9],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -7, -171],
+                 "duration":  600,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3400
+              }             
+            ]         
+          },
+                   "lift9":  {
+                         "on":  {
+                               "PPdone":  "place9"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  600
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  700
+              }             
+            ]         
+          },
+                   "place9":  {
+                         "on":  {
+                               "PPdone":  "raise9"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 963],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -7.2],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -190.5, -171],
+                 "duration":  1000,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3800
+              }             
+            ]         
+          },
+                   "raise9":  {
+                         "on":  {
+                               "PPdone":  "pick10"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  1000
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  1100
+              }             
+            ]         
+          },
+                   "pick10":  {
+                         "on":  {
+                               "PPdone":  "lift10"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 393],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -37.9],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -7, -171],
+                 "duration":  600,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -3],
+                 "duration":  500,
+                 "delay":  2800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3400
+              }             
+            ]         
+          },
+                   "lift10":  {
+                         "on":  {
+                               "PPdone":  "place10"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  600
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  700
+              }             
+            ]         
+          },
+                   "place10":  {
+                         "on":  {
+                               "PPdone":  "raise10"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 963],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -144.7],
+                 "duration":  2000
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, -190.5, -171],
+                 "duration":  1000,
+                 "delay":  2100
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger1",
+                 "position":  [0, -38, 38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.Finger2",
+                 "position":  [0, -38, -38],
+                 "duration":  500,
+                 "delay":  3200
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  3800
+              }             
+            ]         
+          },
+                   "raise10":  {
+                         "on":  {
+                               "PPdone":  "done"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingY",
+                 "position":  [-6, 60, -171],
+                 "duration":  1000
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "PPdone",
+                 "delay":  1100
+              }             
+            ]         
+          },
+                   "done":  {
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingX",
+                 "position":  [-243.7, 369, 763],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1500
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "PP2.FloatingZ",
+                 "position":  [-120, 80, -75.9],
+                 "duration":  1500
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "trayEmpty",
+                 "delay":  1600,
+                 "to":  "AGV_SC"
+              }             
+            ]         
+          }     
+        } 
+      }
+    },
+    {
+      "id":  "PP2.FloatingX",
+      "type": "https://w3id.org/ontoeng/factory#RobotArm",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot_LongZRail.glb#PP_Floating_X",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP2",
+      "parentObject": "PP2"
+    },
+    {
+      "id":  "PP2.FloatingZ",
+      "type": "https://w3id.org/ontoeng/factory#RobotArm",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot_LongZRail.glb#PP_Floating_Z",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP2.FloatingX",
+      "parentObject": "PP2.FloatingX"
+    },
+    {
+      "id":  "PP2.FloatingY",
+      "type": "https://w3id.org/ontoeng/factory#RobotArm",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot_LongZRail.glb#PP_Floating_Y",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP2.FloatingZ",
+      "parentObject": "PP2.FloatingZ"
+    },
+    {
+      "id":  "PP2.Gripper",
+      "type": "https://w3id.org/ontoeng/factory#JawGripper",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot_LongZRail.glb#PP_Gripper",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP2.FloatingY",
+      "parentObject": "PP2.FloatingY"
+    },
+    {
+      "id":  "PP2.Finger1",
+      "type": "https://w3id.org/ontoeng/factory#JawFinger",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot_LongZRail.glb#PP_Finger1",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP2.Gripper",
+      "parentObject": "PP2.Gripper",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.0,
+         "friction":  0.0,
+         "MotionType":  "ANIMATED",
+         "isTrigger":  true
+      }
+    },
+    {
+      "id":  "PP2.Finger2",
+      "type": "https://w3id.org/ontoeng/factory#JawFinger",
+      "representations": [
+        {
+          "file": "Pick_and_Place_Robot_LongZRail.glb#PP_Finger2",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "PP2.Gripper",
+      "parentObject": "PP2.Gripper",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.0,
+         "friction":  0.0,
+         "MotionType":  "ANIMATED",
+         "isTrigger":  true
+      }
+    },
+    {
+      "id":  "AGV",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "AGV.glb",
+          "unit": 1
+        }
+      ],
+      "position": [-170, 0, -1265],
+      "rotation": [0, 1.5707963267949, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass":  0,
+         "restitution":  0.1,
+         "friction":  0.9,
+         "MotionType":  "ANIMATED"
+      },
+      "statechart": {
+             "id":  "AGV_SC",
+             "initial":  "atLoad",
+             "states":  {
+                   "atLoad":  {
+                         "on":  {
+                               "trayFull":  "clampLoad"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV",
+                 "position":  [-170, 0, -1265],
+                 "rotation":  [0, 1.5707963267949, 0],
+                 "duration":  1
+              }             
+            ]         
+          },
+                   "clampLoad":  {
+                         "on":  {
+                               "AGVdone":  "L1"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV.ClampFinger1",
+                 "position":  [186, 176, 0],
+                 "duration":  800
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV.ClampFinger2",
+                 "position":  [-186, 176, 0],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "AGVdone",
+                 "delay":  1200
+              },
+                               {
+                "action":  "setRepresentation",
+                 "target":  "AGV.Light",
+                 "blink":  400,
+                 "intensity":  3
+              }             
+            ]         
+          },
+                   "L1":  {
+                         "on":  {
+                               "AGVdone":  "T1"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV",
+                 "position":  [-1650, 0, -1265],
+                 "rotation":  [0, 1.5707963267949, 0],
+                 "duration":  3700
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "AGVdone",
+                 "delay":  4000
+              }             
+            ]         
+          },
+                   "T1":  {
+                         "on":  {
+                               "AGVdone":  "L2"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV",
+                 "position":  [-1650, 0, -1265],
+                 "rotation":  [0, 0, 0],
+                 "duration":  2500
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "AGVdone",
+                 "delay":  2800
+              }             
+            ]         
+          },
+                   "L2":  {
+                         "on":  {
+                               "AGVdone":  "T2"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV",
+                 "position":  [-1650, 0, 2466],
+                 "rotation":  [0, 0, 0],
+                 "duration":  9327
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "AGVdone",
+                 "delay":  9627
+              }             
+            ]         
+          },
+                   "T2":  {
+                         "on":  {
+                               "AGVdone":  "L3"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV",
+                 "position":  [-1650, 0, 2466],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  2500
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "AGVdone",
+                 "delay":  2800
+              }             
+            ]         
+          },
+                   "L3":  {
+                         "on":  {
+                               "AGVdone":  "atBox"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV",
+                 "position":  [-1970, 0, 2466],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1600
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "AGVdone",
+                 "delay":  1900
+              }             
+            ]         
+          },
+                   "atBox":  {
+                         "on":  {
+                               "trayEmpty":  "clampBox"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV.ClampFinger1",
+                 "position":  [200, 176, 0],
+                 "duration":  800
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV.ClampFinger2",
+                 "position":  [-200, 176, 0],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "agvAtBox",
+                 "delay":  1000,
+                 "to":  "PP2_SC"
+              },
+                               {
+                "action":  "setRepresentation",
+                 "target":  "AGV.Light",
+                 "blink":  0
+              }             
+            ]         
+          },
+                   "clampBox":  {
+                         "on":  {
+                               "AGVdone":  "R1"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV.ClampFinger1",
+                 "position":  [186, 176, 0],
+                 "duration":  800
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV.ClampFinger2",
+                 "position":  [-186, 176, 0],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "AGVdone",
+                 "delay":  1200
+              },
+                               {
+                "action":  "setRepresentation",
+                 "target":  "AGV.Light",
+                 "blink":  400,
+                 "intensity":  3
+              }             
+            ]         
+          },
+                   "R1":  {
+                         "on":  {
+                               "AGVdone":  "RT1"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV",
+                 "position":  [-1650, 0, 2466],
+                 "rotation":  [0, -1.5707963267949, 0],
+                 "duration":  1600
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "AGVdone",
+                 "delay":  1900
+              }             
+            ]         
+          },
+                   "RT1":  {
+                         "on":  {
+                               "AGVdone":  "R2"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV",
+                 "position":  [-1650, 0, 2466],
+                 "rotation":  [0, 0, 0],
+                 "duration":  2500
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "AGVdone",
+                 "delay":  2800
+              }             
+            ]         
+          },
+                   "R2":  {
+                         "on":  {
+                               "AGVdone":  "RT2"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV",
+                 "position":  [-1650, 0, -1265],
+                 "rotation":  [0, 0, 0],
+                 "duration":  9327
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "AGVdone",
+                 "delay":  9627
+              }             
+            ]         
+          },
+                   "RT2":  {
+                         "on":  {
+                               "AGVdone":  "R3"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV",
+                 "position":  [-1650, 0, -1265],
+                 "rotation":  [0, 1.5707963267949, 0],
+                 "duration":  2500
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "AGVdone",
+                 "delay":  2800
+              }             
+            ]         
+          },
+                   "R3":  {
+                         "on":  {
+                               "AGVdone":  "releaseLoad"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV",
+                 "position":  [-170, 0, -1265],
+                 "rotation":  [0, 1.5707963267949, 0],
+                 "duration":  3700
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "AGVdone",
+                 "delay":  4000
+              }             
+            ]         
+          },
+                   "releaseLoad":  {
+                         "on":  {
+                               "AGVdone":  "atLoad"             
+            },
+                         "entry":  [
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV.ClampFinger1",
+                 "position":  [200, 176, 0],
+                 "duration":  800
+              },
+                               {
+                "action":  "moveTo",
+                 "target":  "AGV.ClampFinger2",
+                 "position":  [-200, 176, 0],
+                 "duration":  800
+              },
+                               {
+                "action":  "sendEvent",
+                 "event":  "AGVdone",
+                 "delay":  1000
+              },
+                               {
+                "action":  "setRepresentation",
+                 "target":  "AGV.Light",
+                 "blink":  0
+              }             
+            ]         
+          }     
+        } 
+      }
+    },
+    {
+      "id":  "AGV.Clamp",
+      "type": "https://w3id.org/ontoeng/factory#JawGripper",
+      "representations": [
+        {
+          "file": "AGV.glb#AGV_Clamp",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "AGV",
+      "parentObject": "AGV"
+    },
+    {
+      "id":  "AGV.ClampFinger1",
+      "type": "https://w3id.org/ontoeng/factory#JawFinger",
+      "representations": [
+        {
+          "file": "AGV.glb#AGV_ClampFinger1",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "AGV.Clamp",
+      "parentObject": "AGV.Clamp",
+      "properties": {
+        "mass":  0,
+         "restitution":  0.0,
+         "friction":  0.0,
+         "MotionType":  "ANIMATED",
+         "isTrigger":  true
+      }
+    },
+    {
+      "id":  "AGV.ClampFinger2",
+      "type": "https://w3id.org/ontoeng/factory#JawFinger",
+      "representations": [
+        {
+          "file": "AGV.glb#AGV_ClampFinger2",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "AGV.Clamp",
+      "parentObject": "AGV.Clamp",
+      "properties": {
+        "mass":  0,
+         "restitution":  0.0,
+         "friction":  0.0,
+         "MotionType":  "ANIMATED",
+         "isTrigger":  true
+      }
+    },
+    {
+      "id":  "AGV.Light",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "AGV.glb#AGV_Body_light_cyan",
+          "unit": 1
+        }
+      ],
+      "placementRelTo": "AGV",
+      "parentObject": "AGV"
+    },
+    {
+      "id":  "Tray",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Tray.glb",
+          "unit": 1
+        }
+      ],
+      "position": [60, 156, -1285],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass":  5,
+         "restitution":  0.05,
+         "friction":  0.9
+      }
+    },
+    {
+      "id":  "Grid",
+      "descr": "5",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Grid.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 540, 1100],
+      "rotation": [0, -1.5707963267949, -1.5707963267949],
+      "placementRelTo": "building",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.3,
+         "friction":  0.0,
+         "MotionType":  "ANIMATED"
+      }
+    },
+    {
+      "id":  "Box",
+      "descr": "5",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Box_large.glb",
+          "unit": 1
+        }
+      ],
+      "position": [-2200, 0, 3000],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.3,
+         "friction":  0.0,
+         "MotionType":  "ANIMATED"
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "context":  {
+     "assetTrail":  false,
+     "UnitOfMeasureScale":  0.001,
+    "Zup":  false,
+     "RepoAnim":  ""
+  },
+   "nodes":  [
+    {
+      "id":  "PP",
+       "actions":  [
+        {
+          "trigger":  {
+            "type":  "timestamp",
+             "data":  "1000"
+          },
+           "event":  {
+            "type": "sendEvent",
+            "data":  "start"
+          } 
+        } 
+      ] 
+    },
+    {
+      "id":  "B1",
+       "actions":  [
+        {
+          "trigger":  {
+            "type":  "timestamp",
+             "data":  "300000"
+          },
+           "event":  {
+            "type": "sendEvent",
+            "data":  "timerEnd"
+          } 
+        } 
+      ] 
+    }
+  ],
+   "sequences":  [],
+   "bookmarks":  []
+}
